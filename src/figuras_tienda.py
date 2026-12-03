@@ -173,7 +173,7 @@ def figura_1(ctx):
     c = Lienzo()
     y_ini = c.encabezado(
         "Evolución",
-        "La tienda vende más, aunque parte es solo precio",
+        "Ventas nominales y reales, 2024-2026",
         f"Enero-julio de 2025 frente a enero-julio de 2026: +{num(crec_nom, 2)} % de venta "
         f"nominal; descontada la subida de precios, el crecimiento real es de +{num(crec_real)} puntos.",
     )
@@ -376,7 +376,7 @@ def figura_4(ctx):
     c = Lienzo()
     y_ini = c.encabezado(
         "Predicción",
-        "Así de bien sigue el modelo a la venta real",
+        "Predicción de ventas vs. venta real",
         f"Cada punto se predice con una semana de antelación, sin ver el futuro: en una "
         f"semana típica se equivoca en {num(mae, 0)} €, sobre una venta media de "
         f"{num(media, 0)} €, en {len(bt)} semanas de prueba. A cuatro semanas vista, "
@@ -453,7 +453,7 @@ def figura_5(ctx):
     c = Lienzo()
     c.encabezado(
         "Previsión",
-        "Septiembre: dos semanas fuertes y dos de fiesta local",
+        "Previsión de septiembre de 2026",
         "Las de aprovisionamiento de fiestas locales, muy por encima de lo normal; las que cierran el lunes de fiesta, "
         "por debajo. El modelo reparte el aprovisionamiento a partes iguales: conviene cargar el pedido en la segunda semana.",
     )
@@ -504,7 +504,7 @@ def figura_6():
     c = Lienzo()
     c.encabezado(
         "Rentabilidad",
-        "Cuatro grupos, y uno de ellos deja más de un tercio del margen",
+        "Clasificación de los artículos por rentabilidad",
         "El eje horizontal es cuánto deja cada venta; el vertical, cuánto suma en total. "
         f"{num(perfil.loc[0, 'articulos'], 0)} artículos —casi todos frescos— están arriba "
         "a la derecha: dejan mucho y aportan mucho.",
