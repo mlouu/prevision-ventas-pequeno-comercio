@@ -35,21 +35,25 @@ El mayor problema apareció cuando parecía que la tienda había estado cerrada 
 
 La tienda crece porque tiene más clientes. Comparando enero-julio de 2025 con enero-julio de 2026, la venta nominal crece un 3,56 %; descontando la subida de precios a impuestos constantes, el crecimiento real es de 1,80 puntos. Los tickets suben un 15,9 % y el ticket medio real baja un 4,9 %.
 
-![Venta nominal frente a real](reports/figuras/06-01-nominal-vs-real.png)
+![Ventas nominales y reales, 2024-2026](reports/figuras/06-01-nominal-vs-real.png)
 
 **1 · Previsión de la venta semanal.** Una regresión lineal con cinco términos de calendario —la constante, la tendencia, las horas de cierre en festivo, la Semana Santa y las dos semanas de aprovisionamiento antes de las
 fiestas locales— gana a otros trece modelos, entre ellos ARIMA, Holt-Winters y alisado exponencial. 
 Se validó con origen móvil en 76 particiones y su error mediano es del 4 % de la venta semanal, unos 642 €, a cuatro semanas vista (R² = 0,678). 
 
-La siguiente gráfica compara la predicción de septiembre de 2026 con la venta real: 3 de las 4 semanas cayeron dentro del intervalo de predicción.
+![Predicción de ventas vs. venta real](reports/figuras/06-04-prediccion-vs-real.png)
 
-![Predicción de septiembre frente a venta real](reports/figuras/06-05-prevision-septiembre.png)
+La siguiente gráfica es la previsión de septiembre de 2026, hecha con los datos hasta agosto. Cuando se conoció la venta real, 3 de las 4 semanas cayeron dentro del intervalo de predicción.
+
+![Previsión de septiembre de 2026](reports/figuras/06-05-prevision-septiembre.png)
 
 **2 · Estudio del margen.** El margen sobre la mercancía es del 28,38 %, calculado sobre la tarifa de coste, porque la columna de coste medio del programa no era fiable. Una agrupación jerárquica de Ward divide el surtido permanente en cuatro grupos según lo que aporta cada artículo al margen en euros y su margen en porcentaje, y se contrastó con *k*-means y mixturas gaussianas. 48 artículos, casi todos frescos, aportan el 38,4 % del margen.
 
-![Cuatro grupos de rentabilidad](reports/figuras/06-06-grupos-rentabilidad.png)
+![Clasificación de los artículos por rentabilidad](reports/figuras/06-06-grupos-rentabilidad.png)
 
 **3 · Qué artículos nuevos se van a quedar.** Una regresión logística (AUC 0,705) sobre los 1.302 artículos estrenados, completada con Kaplan-Meier y un árbol de supervivencia, funciona como filtro: de los peor puntuados solo sigue en el lineal el 4,6 %.
+
+![Supervivencia de los artículos nuevos en el lineal](reports/figuras/04-kaplan-meier-estrenos.png)
 
 ## Documentos
 
